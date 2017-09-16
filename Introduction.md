@@ -1,6 +1,6 @@
-## Welcome to the PrivateCloud wiki!
+# ## PrivateCloud
 
-## # Implementing simplified IaaS model
+## P1. Implementing simplified IaaS model
 
 
 Our goal is to design and implement our own private cloud providing simplified IaaS to the clients.
@@ -151,7 +151,7 @@ getResources :- this function will return all the resources at the node whenever
 
 
 
-P2.  Implementation of Simplified SaaS
+## P2.  Implementation of Simplified SaaS
 
 P2. [a] Simplified EBS
 PROBLEM STATEMENT
@@ -355,7 +355,7 @@ Next to restore  memory of the process we first read pagesmap file to get start 
 
 
 References
-[1] https://docs.eucalyptus.com/eucalyptus/4.3.0/install-guide/euca_architecture.html
+[1] https://docs.eucalyptus.com/eucalyptus/4.3.0/install-guide/euca_architecture.html.
 [2] Prajapati, Karan D., et al. "Comparison of virtual machine scheduling algorithms in cloud computing." International Journal of Computer Applications 83.15 (2013).
 [3] Nurmi, Daniel, et al. "The eucalyptus open-source cloud-computing system." Cluster Computing and the Grid, 2009. CCGRID'09. 9th IEEE/ACM International Symposium on. IEEE, 2009.
 
