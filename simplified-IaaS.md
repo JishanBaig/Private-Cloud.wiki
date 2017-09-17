@@ -1,15 +1,18 @@
-# Implementing simplified IaaS model
-
+## What is IaaS?
 
 Our goal is to design and implement our own private cloud providing simplified IaaS to the clients.
 
+
 ![](https://github.com/JishanBaig/PrivateCloud/blob/master/docs/Picture1.png)
+
 
 1. Client 
 Client can request to create new virtual machines according to his own requirements. The requirements can be number of  virtual cpus , memory for the created virtual machines. Other initial configuration information to create the virtual machine can be used by default. Client can request to create virtual machines by name and later can also request to suspend, resume and destroy them by giving  virtual machine name and request type to cloud controller.
+
 2. Cloud Controller
 Cloud controller can get the request from client . it will process the received request and send commands to cluster controllers accordingly. Later cluster controllers can perform operations in their corresponding availability zones.
- Various functions in cloud controller-
+ 
+Various functions in cloud controller-
 1)	createVM :-  this function is used to command the cluster controller in the corresponding availability zone for creating virtual machine by giving its name .
 2)	createVMreq :-  in this function client can specify its requirements as number of virtual machines, number of cpus, memory size and availability zone for virtual machine creation.
 3)	suspendVM :- in this function the running virtual machine can be suspended by using its virDomain name.this request is forwarded to the corresponding availability zone in which the virtual machine is running.
@@ -25,7 +28,9 @@ Cloud controller can get the request from client . it will process the received 
 The volume_to_memory_ratio is stored for all the nodes inside volume_memory_ratios vector. then the vector is sorted in ascending order. The node with the highest volume_memory_ratio will be considered as target for the migrated virtual machines and the node with the lowest volume_memory_ratio will be considered as source to migrate virtual machines. The source having the lowest volume_memory_ratio will be the candidate for consolidation.
 After computing the source and the target for migration, cloud controller will ask for the busy resources in source and the available resources in target nodes .then it will check that all the busy resources can be make available by the migration to target node. If this condition is satisfied then cloud controller will send the target nodes’ uri to the source node by calling the function migrateVM. So that the source node can migrate all its virtual machines to the target node. After successful completion of the migration, source node can go into consolidate state.   
 
+
 ![](https://github.com/JishanBaig/PrivateCloud/blob/master/docs/Picture2.png)
+
 
 3. Cluster Controller
 Cluster controller will get the requests from the cloud controller and will operate in its availability zone. It will get the virtual machine requirements from the the cloud controller and will ask to all the node controllers that they can fulfill all the requirements of the cloud controller. If they are not sufficient then it will send error message to the cloud controller. If it can fulfill then it will run some scheduling algorithm to create the virtual machines in the nodes present in their corresponding availability zones. Cluster controller can able to run greedy, round robin and matchmaking algorithm to schedule the virtual machines. 
