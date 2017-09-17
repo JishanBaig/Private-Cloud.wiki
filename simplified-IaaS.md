@@ -1,13 +1,12 @@
 ## What is IaaS?
 
 Our goal is to design and implement our own private cloud providing simplified IaaS to the clients.
+1. Client 
+Client can request to create new virtual machines according to his own requirements. The requirements can be number of  virtual cpus , memory for the created virtual machines. Other initial configuration information to create the virtual machine can be used by default. Client can request to create virtual machines by name and later can also request to suspend, resume and destroy them by giving  virtual machine name and request type to cloud controller.
 
 
 ![](https://github.com/JishanBaig/PrivateCloud/blob/master/docs/Picture1.png)
 
-
-1. Client 
-Client can request to create new virtual machines according to his own requirements. The requirements can be number of  virtual cpus , memory for the created virtual machines. Other initial configuration information to create the virtual machine can be used by default. Client can request to create virtual machines by name and later can also request to suspend, resume and destroy them by giving  virtual machine name and request type to cloud controller.
 
 2. Cloud Controller
 Cloud controller can get the request from client . it will process the received request and send commands to cluster controllers accordingly. Later cluster controllers can perform operations in their corresponding availability zones.
