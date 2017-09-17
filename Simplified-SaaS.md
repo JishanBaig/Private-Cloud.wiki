@@ -4,7 +4,7 @@
 
 ## What is Object Storage Service?
 
-### [a] Simplified EBS
+### Simplified EBS
 PROBLEM STATEMENT
 To provide an EBS like service to create and attach storage to any VM on the go. The created storage volume can then be used for other VMs as well.
 
@@ -114,7 +114,7 @@ Returns: result json format
 { “result” : “Failure” } for failure
 
 
-### [b] Object Storage Service
+### Object Storage Service
 PROBLEM STATEMENT
 To provide the objectstorage service to store objects like files on physical machines. For this we will be using the architecture from the part a of problem 2.
 
