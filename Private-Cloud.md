@@ -1,7 +1,3 @@
-Welcome to the Private-Cloud wiki!
-
-## Private Cloud
-
 ## What is Cloud?
 
 ## What is Private Cloud?
